@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIWAK DENTAL — стоматологическая клиника в Кокшетау. Запись на приём по телефону и WhatsApp.">
+  <meta name="theme-color" content="#0b4b45">
+  <title>SIWAK DENTAL — стоматология в Кокшетау</title>
+  <style>
+    :root{--green:#0b4b45;--green2:#176b60;--mint:#eaf5f1;--cream:#fbfaf6;--ink:#19312e;--muted:#647672;--gold:#c99a56}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#fbfaf6ed;backdrop-filter:blur(12px);border-bottom:1px solid #e6ece8}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px;color:var(--green);font-size:20px}
+    .logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}
+    nav{display:flex;gap:26px;color:#46615b;font-size:14px} nav a:hover{color:var(--green2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:999px;background:var(--green);color:white;font-weight:700;transition:.2s;border:1px solid var(--green)}
+    .btn:hover{background:var(--green2);transform:translateY(-2px)}.btn.light{background:white;color:var(--green);border-color:#d6e5df}
+    .hero{padding:78px 0 74px;background:radial-gradient(circle at 82% 28%,#dcefe8 0,transparent 30%),linear-gradient(120deg,#f8faf6,#edf6f1)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+    .eyebrow{color:var(--green2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2px;margin:18px 0 22px;color:var(--green)}
+    .lead{font-size:18px;color:#536963;max-width:560px;margin-bottom:30px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.note{font-size:13px;color:var(--muted);margin-top:22px}
+    .hero-art{min-height:390px;border-radius:34px;background:linear-gradient(145deg,#0b4b45,#267c6e);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 24px 60px #0b4b4525}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff30;border-radius:50%;width:310px;height:310px}
+    .hero-art:after{width:420px;height:420px}
+    .tooth{font-size:155px;color:#fff;filter:drop-shadow(0 16px 14px #002b2540);z-index:1}
+    .art-label{position:absolute;bottom:26px;left:28px;color:#e3f3ed;letter-spacing:3px;font-size:12px;font-weight:bold}
+    section{padding:78px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    h2{font-size:clamp(30px,4vw,42px);line-height:1.15;color:var(--green);margin:10px 0 14px;letter-spacing:-1px}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid #e8eeea;border-radius:22px;padding:26px;box-shadow:0 8px 24px #173d3210}
+    .ico{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:23px;margin-bottom:18px}
+    .card h3{margin:0 0 8px;color:var(--green);font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .about{background:var(--mint)}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .about-mark{min-height:300px;border-radius:28px;background:linear-gradient(145deg,#d2e9df,#f7fbf8);display:grid;place-items:center;color:var(--green);font-size:100px}
+    .about-copy p{color:#526963}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .check{font-size:14px;color:var(--green);font-weight:700}.check:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:white;margin-right:8px}
+    .cta{background:var(--green);color:white;text-align:center;padding:65px 20px}.cta h2{color:white}.cta p{color:#d2e7df;margin:0 auto 25px;max-width:570px}
+    .cta .btn{background:white;color:var(--green);border-color:white}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-box{background:white;border:1px solid #e7eeea;border-radius:22px;padding:28px}
+    .contact-row{display:flex;gap:14px;margin:18px 0;align-items:flex-start}.contact-row strong{display:block;color:var(--green);margin-bottom:3px}.contact-row span{color:var(--muted);font-size:14px}
+    .map{min-height:280px;border-radius:22px;background:linear-gradient(135deg,#e7f1eb,#d2e6dc);display:grid;place-items:center;text-align:center;padding:25px;color:var(--green)}
+    footer{background:#073b36;color:#d8e9e3;padding:26px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd68;color:white;font-size:27px;box-shadow:0 8px 25px #0003;z-index:20}
+    @media(max-width:800px){nav{display:none}.hero{padding:52px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.tooth{font-size:120px}.cards{grid-template-columns:1fr 1fr}.about-grid{gap:28px}}
+    @media(max-width:520px){.cards{grid-template-columns:1fr}.nav{height:66px}.brand{font-size:17px}.hero-grid{gap:30px}.hero-art{min-height:245px}section{padding:58px 0}.checks{grid-template-columns:1fr}.btn{padding:13px 18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">✦</span> SIWAK DENTAL</a>
+    <nav><a href="#services">Услуги</a><a href="#about">О клинике</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Стоматология · Кокшетау</div>
+        <h1>Здоровая улыбка начинается здесь</h1>
+        <p class="lead">SIWAK DENTAL — забота о здоровье ваших зубов и уверенности в своей улыбке.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+          <a class="btn light" href="#services">Наши услуги</a>
+        </div>
+        <div class="note">Свяжитесь с нами, чтобы уточнить услуги и удобное время приёма.</div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация зуба"><div class="tooth">✧</div><div class="art-label">ВАША УЛЫБКА — НАША ЗАБОТА</div></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Направления</div><h2>Стоматологические услуги</h2><p>Уточните по телефону, какие процедуры доступны и как подготовиться к приёму.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ico">🦷</div><h3>Терапевтическая стоматология</h3><p>Консультация по вопросам здоровья зубов, лечение кариеса и восстановление зубов.</p></article>
+        <article class="card"><div class="ico">✨</div><h3>Профессиональная гигиена</h3><p>Уход за полостью рта и рекомендации по поддержанию чистоты зубов.</p></article>
+        <article class="card"><div class="ico">😁</div><h3>Эстетика улыбки</h3><p>Консультации по эстетике зубов и возможным вариантам улучшения улыбки.</p></article>
+        <article class="card"><div class="ico">🩺</div><h3>Осмотр и консультация</h3><p>Первичная оценка состояния полости рта и обсуждение дальнейшего плана лечения.</p></article>
+        <article class="card"><div class="ico">🛡️</div><h3>Профилактика</h3><p>Рекомендации по ежедневной гигиене и профилактике стоматологических заболеваний.</p></article>
+        <article class="card"><div class="ico">💬</div><h3>Запись на приём</h3><p>Напишите нам в WhatsApp, чтобы узнать подробности и выбрать удобное время.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-mark">✦</div>
+      <div class="about-copy"><div class="eyebrow">SIWAK DENTAL</div><h2>Внимание к каждой улыбке</h2><p>Мы рады приветствовать вас в SIWAK DENTAL. Наша цель — помочь вам заботиться о здоровье полости рта. Свяжитесь с клиникой, чтобы получить информацию о специалистах, услугах и записи.</p>
+      <div class="checks"><div class="check">Удобная запись</div><div class="check">Индивидуальный подход</div><div class="check">Консультация</div><div class="check">Забота о пациентах</div></div></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="eyebrow" style="color:#b9d9cd">Сделайте первый шаг</div>
+    <h2>Готовы записаться?</h2>
+    <p>Напишите нам в WhatsApp. Мы поможем уточнить информацию и подобрать время для посещения.</p>
+    <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Написать в WhatsApp</a>
+  </div>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Мы на связи</div><h2>Контакты</h2><p>Будем рады ответить на ваши вопросы.</p></div>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <div class="contact-row"><div class="ico">📍</div><div><strong>Адрес</strong><span>г. Кокшетау, ул. Акана Серэ, 168</span></div></div>
+          <div class="contact-row"><div class="ico">💬</div><div><strong>WhatsApp</strong><span>+7 708 315 81 52</span></div></div>
+          <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Связаться с клиникой</a>
+        </div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Кокшетау%2C%20улица%20Акана%20Серэ%2C%20168" target="_blank" rel="noopener">
+          <div><div style="font-size:42px">📍</div><strong>SIWAK DENTAL</strong><p>Открыть адрес на карте ↗</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> SIWAK DENTAL</span><span>г. Кокшетау · ул. Акана Серэ, 168</span></div></footer>
+<a class="wa-float" href="https://wa.me/77083158152" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">☏</a>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
