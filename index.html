@@ -312,6 +312,78 @@
     const message=`Здравствуйте! Меня зовут ${name}. Хочу записаться: ${service}. Подскажите, пожалуйста, свободное время.`;
     window.open('https://wa.me/77083158152?text='+encodeURIComponent(message),'_blank','noopener');
   });
-</script>
+// Карусель отзывов SIWAK DENTAL
+const reviewTrack = document.getElementById('reviewTrack');
+const reviewViewport = document.getElementById('reviewViewport');
+const reviewSlides = [...document.querySelectorAll('.review-slide')];
+const reviewCounter = document.getElementById('reviewCounter');
+const reviewDots = document.getElementById('reviewDots');
+
+let reviewIndex = 0;
+let reviewTimer;
+let touchStartX = 0;
+
+function showReview(index) {
+  reviewIndex = (index + reviewSlides.length) % reviewSlides.length;
+
+  reviewTrack.style.transform =
+    `translateX(-${reviewIndex * 100}%)`;
+
+  reviewCounter.textContent =
+    `${reviewIndex + 1} / ${reviewSlides.length}`;
+
+  [...reviewDots.children].forEach((dot, i) => {
+    dot.classList.toggle('active', i === reviewIndex);
+  });
+}
+
+reviewSlides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Отзыв ${i + 1}`);
+  dot.addEventListener('click', () => {
+    showReview(i);
+    restartReviewTimer();
+  });
+  reviewDots.appendChild(dot);
+});
+
+document.getElementById('reviewPrev').addEventListener('click', () => {
+  showReview(reviewIndex - 1);
+  restartReviewTimer();
+});
+
+document.getElementById('reviewNext').addEventListener('click', () => {
+  showReview(reviewIndex + 1);
+  restartReviewTimer();
+});
+
+reviewViewport.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+reviewViewport.addEventListener('touchend', e => {
+  const touchEndX = e.changedTouches[0].screenX;
+  const difference = touchStartX - touchEndX;
+
+  if (Math.abs(difference) > 50) {
+    showReview(reviewIndex + (difference > 0 ? 1 : -1));
+    restartReviewTimer();
+  }
+}, { passive: true });
+
+function startReviewTimer() {
+  reviewTimer = setInterval(() => {
+    showReview(reviewIndex + 1);
+  }, 5000);
+}
+
+function restartReviewTimer() {
+  clearInterval(reviewTimer);
+  startReviewTimer();
+}
+
+showReview(0);
+startReviewTimer();</script>
 </body>
 </html>
