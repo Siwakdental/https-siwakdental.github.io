@@ -1,234 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head><link rel="stylesheet" href="style.css">  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SIWAK DENTAL — стоматологическая клиника в Кокшетау. Запись на приём по телефону и WhatsApp.">
-  <meta name="theme-color" content="#0b4b45">
-  <title>SIWAK DENTAL — стоматология в Кокшетау</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7fbf9">
+  <meta name="description" content="Стоматологическая клиника «Магия улыбки». Бережное лечение зубов без боли и страха.">
+  <title>Магия улыбки — стоматология</title>
   <style>
-    :root{--green:#0b4b45;--green2:#176b60;--mint:#eaf5f1;--cream:#fbfaf6;--ink:#19312e;--muted:#647672;--gold:#c99a56}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:#fbfaf6ed;backdrop-filter:blur(12px);border-bottom:1px solid #e6ece8}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px;color:var(--green);font-size:20px}
-    .logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}
-    nav{display:flex;gap:26px;color:#46615b;font-size:14px} nav a:hover{color:var(--green2)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:999px;background:var(--green);color:white;font-weight:700;transition:.2s;border:1px solid var(--green)}
-    .btn:hover{background:var(--green2);transform:translateY(-2px)}.btn.light{background:white;color:var(--green);border-color:#d6e5df}
-    .hero{padding:78px 0 74px;background:radial-gradient(circle at 82% 28%,#dcefe8 0,transparent 30%),linear-gradient(120deg,#f8faf6,#edf6f1)}
-    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
-    .eyebrow{color:var(--green2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2px;margin:18px 0 22px;color:var(--green)}
-    .lead{font-size:18px;color:#536963;max-width:560px;margin-bottom:30px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}.note{font-size:13px;color:var(--muted);margin-top:22px}
-    .hero-art{min-height:390px;border-radius:34px;background:linear-gradient(145deg,#0b4b45,#267c6e);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 24px 60px #0b4b4525}
-    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff30;border-radius:50%;width:310px;height:310px}
-    .hero-art:after{width:420px;height:420px}
-    .tooth{font-size:155px;color:#fff;filter:drop-shadow(0 16px 14px #002b2540);z-index:1}
-    .art-label{position:absolute;bottom:26px;left:28px;color:#e3f3ed;letter-spacing:3px;font-size:12px;font-weight:bold}
-    section{padding:78px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}
-    h2{font-size:clamp(30px,4vw,42px);line-height:1.15;color:var(--green);margin:10px 0 14px;letter-spacing:-1px}
-    .section-head p{color:var(--muted);margin:0}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:white;border:1px solid #e8eeea;border-radius:22px;padding:26px;box-shadow:0 8px 24px #173d3210}
-    .ico{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:23px;margin-bottom:18px}
-    .card h3{margin:0 0 8px;color:var(--green);font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
-    .about{background:var(--mint)}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
-    .about-mark{min-height:300px;border-radius:28px;background:linear-gradient(145deg,#d2e9df,#f7fbf8);display:grid;place-items:center;color:var(--green);font-size:100px}
-    .about-copy p{color:#526963}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-    .check{font-size:14px;color:var(--green);font-weight:700}.check:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:white;margin-right:8px}
-    .cta{background:var(--green);color:white;text-align:center;padding:65px 20px}.cta h2{color:white}.cta p{color:#d2e7df;margin:0 auto 25px;max-width:570px}
-    .cta .btn{background:white;color:var(--green);border-color:white}
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-box{background:white;border:1px solid #e7eeea;border-radius:22px;padding:28px}
-    .contact-row{display:flex;gap:14px;margin:18px 0;align-items:flex-start}.contact-row strong{display:block;color:var(--green);margin-bottom:3px}.contact-row span{color:var(--muted);font-size:14px}
-    .map{min-height:280px;border-radius:22px;background:linear-gradient(135deg,#e7f1eb,#d2e6dc);display:grid;place-items:center;text-align:center;padding:25px;color:var(--green)}
-    footer{background:#073b36;color:#d8e9e3;padding:26px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd68;color:white;font-size:27px;box-shadow:0 8px 25px #0003;z-index:20}
-    @media(max-width:800px){nav{display:none}.hero{padding:52px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.tooth{font-size:120px}.cards{grid-template-columns:1fr 1fr}.about-grid{gap:28px}}
-    @media(max-width:520px){.cards{grid-template-columns:1fr}.nav{height:66px}.brand{font-size:17px}.hero-grid{gap:30px}.hero-art{min-height:245px}section{padding:58px 0}.checks{grid-template-columns:1fr}.btn{padding:13px 18px}}
+    :root{--ink:#183b36;--muted:#617570;--green:#2f806d;--mint:#e8f3ee;--cream:#fbfaf6;--line:#dce8e2;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#fbfaf6ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;font-size:21px;letter-spacing:-.5px}.brand span{color:var(--green)}
+    nav{display:flex;align-items:center;gap:25px;font-size:14px;color:#49615b}nav a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;background:var(--green);color:white;font-weight:700;border:0;cursor:pointer;transition:.2s}
+    .btn:hover{background:#246653;transform:translateY(-1px)}.btn.light{background:var(--mint);color:var(--ink)}
+    .hero{padding:82px 0 66px;background:radial-gradient(circle at 85% 20%,#d9eee5 0,transparent 34%),linear-gradient(135deg,#f5faf6,#fbfaf6)}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}.eyebrow{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2.5px;margin:16px 0 22px;max-width:650px}
+    .lead{font-size:19px;color:var(--muted);max-width:560px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+    .visual{min-height:390px;border-radius:32px;background:linear-gradient(145deg,#d9eee5,#a9d2c2);position:relative;overflow:hidden;display:grid;place-items:center}
+    .visual:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#ffffff80;top:-65px;right:-50px}
+    .tooth{font-size:190px;filter:drop-shadow(0 18px 20px #46796830);transform:rotate(-9deg);z-index:1}
+    .visual-note{position:absolute;bottom:22px;left:24px;background:#ffffffd9;padding:12px 17px;border-radius:16px;font-weight:700;font-size:14px}
+    .hours{margin-top:28px;color:var(--muted);font-size:14px}.hours strong{color:var(--ink)}
+    section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.section-head h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);padding:28px;border-radius:22px}.feature .ico{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:23px}.feature h3{margin:18px 0 8px;font-size:19px}.feature p{margin:0;color:var(--muted);font-size:15px}
+    #prices{background:#f0f6f2}.price-panel{max-width:760px;margin:auto;background:white;border:1px solid var(--line);border-radius:24px;padding:28px}
+    .search{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:13px;font:inherit;outline:none}.search:focus,input:focus,select:focus{border-color:var(--green)}
+    .service-list{list-style:none;padding:0;margin:18px 0 0}.service-list li{padding:12px 2px;border-bottom:1px solid #edf1ee;color:#50645e}.service-list li:last-child{border:0}
+    .doctor{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center;max-width:850px;margin:auto}.doctor-art{height:270px;border-radius:26px;background:linear-gradient(145deg,#d8ebe2,#eff6f1);display:grid;place-items:center;font-size:100px}.doctor h2{font-size:38px;line-height:1.1;margin:8px 0 14px}.doctor p{color:var(--muted)}
+    #reviews{background:#f0f6f2}.review{max-width:760px;margin:auto;background:white;border:1px solid var(--line);padding:34px;border-radius:24px;text-align:center}.review blockquote{font-size:20px;line-height:1.55;margin:0 0 18px}.review small{color:var(--muted)}.review-controls{display:flex;justify-content:center;gap:10px;margin-top:20px}.round{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:white;font-size:20px;cursor:pointer;color:var(--ink)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-card{background:white;border:1px solid var(--line);border-radius:22px;padding:28px}.contact-card h3{margin-top:0}.contact-card p{color:var(--muted);margin:8px 0}.contact-card strong{color:var(--ink)}
+    form{display:grid;gap:13px}input,select{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white;color:var(--ink)}
+    footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){nav{display:none}.hero{padding:55px 0}.hero-grid,.doctor,.contact-grid{grid-template-columns:1fr}.visual{min-height:280px}.features{grid-template-columns:1fr}.doctor-art{height:220px}section{padding:58px 0}}
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-  
-    <a class="brand" href="#top"><span class="logo">✦</span> SIWAK DENTAL</a>
-    <nav><a href="#services">Услуги</a><a href="#about">О клинике</a><a href="#contacts">Контакты</a></nav>
-    <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Записаться</a>
-  </div>
-  <small>INSTAGRAM </small>
-  <strong>
-    <a <a href="https://www.instagram.com/siwak_dental_clinic_/"
-   target="_blank"
-   rel="noopener"
-   class="instagram-link"
-   aria-label="Instagram SIWAK DENTAL">
-
-  <svg width="24" height="24" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="1.8" stroke-linecap="round"
-       stroke-linejoin="round">
-    <rect x="3" y="3" width="18" height="18" rx="5"/>
-    <circle cx="12" cy="12" r="4"/>
-    <circle cx="17.5" cy="6.5" r="1"/>
-  </svg>  Instagram
-    </a>
-    </a>
-  </strong>
-</div>
-</header>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">Магия <span>улыбки</span></a>
+  <nav aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#doctor">Врач</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="#contacts">Записаться</a>
+</div></header>
 <main id="top">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Стоматология · Кокшетау</div>
-        <h1>Здоровая улыбка начинается здесь</h1>
-        <p class="lead">SIWAK DENTAL — забота о здоровье ваших зубов и уверенности в своей улыбке.</p>
-        <div class="actions">
-          <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Записаться в WhatsApp</a>
-          <a class="btn light" href="#services">Наши услуги</a>
-        </div>
-        <div class="note">Свяжитесь с нами, чтобы уточнить услуги и удобное время приёма.</div>
-      </div>
-      <div class="hero-art" aria-label="Иллюстрация зуба"><div class="tooth">✧</div><div class="art-label">ВАША УЛЫБКА — НАША ЗАБОТА</div></div>
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Стоматологическая клиника</div><h1>Лечение без боли и страха</h1>
+      <p class="lead">Широкий спектр стоматологических услуг и современное оборудование. Бережно, спокойно и по понятным ценам.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/77714341199?text=Здравствуйте!%20Хочу%20записаться%20на%20консультацию.">Записаться на консультацию</a><a class="btn light" href="#services">Посмотреть услуги</a></div>
+      <div class="hours"><strong>Пн–Пт</strong> 9:00–18:00&nbsp; · &nbsp;<strong>Сб</strong> 9:00–13:00&nbsp; · &nbsp;<strong>Вс</strong> выходной</div>
     </div>
-  </div>
- <section id="services">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Направления</div><h2>Стоматологические услуги</h2><p>Уточните по телефону, какие процедуры доступны и как подготовиться к приёму.</p></div>
-      <div class="cards">
-        <article clahref="https://www.instagram.com/siwak_dental_clinic_/"ss="card"><div class="ico">🦷</div><h3>Терапевтическая стоматология</h3><p>Консультация по вопросам здоровья зубов, лечение кариеса и восстановление зубов.</p></article>
-        <article class="card"><div class="ico">✨</div><h3>Профессиональная гигиена</h3><p>Уход за полостью рта и рекомендации по поддержанию чистоты зубов.</p></article>
-        <article class="card"><div class="ico">😁</div><h3>Эстетика улыбки</h3><p>Консультации по эстетике зубов и возможным вариантам улучшения улыбки.</p></article>
-        <article class="card"><div class="ico">🩺</div><h3>Осмотр и консультация</h3><p>Первичная оценка состояния полости рта и обсуждение дальнейшего плана лечения.</p></article>
-        <article class="card"><div class="ico">🛡️</div><h3>Профилактика</h3><p>Рекомендации по ежедневной гигиене и профилактике стоматологических заболеваний.</p></article>
-        <article class="card"><div class="ico">💬</div><h3>Запись на приём</h3><p>Напишите нам в WhatsApp, чтобы узнать подробности и выбрать удобное время.</p></article>
-      </div><a
-<a href="https://www.instagram.com/siwak_dental_clinic_/"
-   target="_blank"
-   rel="noopener"
-   aria-label="Instagram SIWAK DENTAL"
-   style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
-
-  <svg xmlns="http://www.w3.org/2000/svg"
-       width="26" height="26" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round"
-       stroke-linejoin="round">
-    <rect x="3" y="3" width="18" height="18" rx="5"/>
-    <circle cx="12" cy="12" r="4"/>
-    <circle cx="17.5" cy="6.5" r="1"/>
-  </svg>
-</a>
-  </a>
+    <div class="visual" aria-label="Иллюстрация зуба"><div class="tooth">🦷</div><div class="visual-note">Забота о вашей улыбке каждый день</div></div>
+  </div></section>
+  <section id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">Почему выбирают нас</div><h2>Забота, в которой вы уверены</h2></div>
+    <div class="features">
+      <article class="feature"><div class="ico">✦</div><h3>Широкий спектр услуг</h3><p>Лечение кариеса и пульпита, удаление, гигиена, коронки и протезы.</p></article>
+      <article class="feature"><div class="ico">⌁</div><h3>Современное оборудование</h3><p>Рентген-диагностика и точные инструменты для аккуратной работы.</p></article>
+      <article class="feature"><div class="ico">♡</div><h3>Лечение без боли и страха</h3><p>Спокойная атмосфера и внимательное отношение к каждому пациенту.</p></article>
     </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div class="about-mark">✦</div>
-      <div class="about-copy"><div class="eyebrow">SIWAK DENTAL</div><h2>Внимание к каждой улыбке</h2><p>Мы рады приветствовать вас в SIWAK DENTAL. Наша цель — помочь вам заботиться о здоровье полости рта. Свяжитесь с клиникой, чтобы получить информацию о специалистах, услугах и записи.</p>
-      <div class="checks"><div class="check">Удобная запись</div><div class="check">Индивидуальный подход</div><div class="check">Консультация</div><div class="check">Забота о пациентах</div></div></div>
+  </div></section>
+  <section id="prices"><div class="wrap"><div class="section-head"><div class="eyebrow">Прозрачно и понятно</div><h2>Цены на услуги</h2><p>Все цены указаны в тенге. Уточните стоимость нужной процедуры у администратора.</p></div>
+    <div class="price-panel"><input class="search" id="serviceSearch" type="search" placeholder="Найти услугу, например: кариес" aria-label="Поиск по услугам">
+      <ul class="service-list" id="serviceList"><li>Лечение кариеса</li><li>Лечение пульпита</li><li>Удаление зуба</li><li>Профессиональная гигиена</li><li>Коронки и протезирование</li><li>Рентген-диагностика</li></ul>
     </div>
-  </section>
-
-  <div class="cta">
-    <div class="eyebrow" style="color:#b9d9cd">Сделайте первый шаг</div>
-    <h2>Готовы записаться?</h2>
-    <p>Напишите нам в WhatsApp. Мы поможем уточнить информацию и подобрать время для посещения.</p>
-    <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Написать в WhatsApp</a>
-  </div>
-<div class="price-category-card">
-      <h3>Терапия</h3>
-      <div class="price-row"><span>Консультация</span><strong>1 500 ₸</strong></div>
-      <div class="price-row"><span>Анестезия</span><strong>2 000 ₸</strong></div>
-      <div class="price-row"><span>Карпула анестезии</span><strong>1 000 ₸</strong></div>
-      <div class="price-row"><span>Коффердам</span><strong>1 000 ₸</strong></div>
-      <div class="price-row"><span>Реставрация, ламинация переднего зуба</span><strong>20 000–25 000 ₸</strong></div>
-      <div class="price-row"><span>Средний кариес</span><strong>14 000–16 000 ₸</strong></div>
-      <div class="price-row"><span>Глубокий кариес</span><strong>15 000–23 000 ₸</strong></div>
-      <div class="price-row"><span>Вторичный кариес</span><strong>15 000–23 000 ₸</strong></div>
-      <div class="price-row"><span>Пришеечный кариес</span><strong>10 000–15 000 ₸</strong></div>
-      <div class="price-row"><span>Клиновидный дефект</span><strong>10 000–15 000 ₸</strong></div>
-      <div class="price-row"><span>Временная пломба</span><strong>1 500 ₸</strong></div>
-      <div class="price-row"><span>Девитек (мумифицирующая паста)</span><strong>1 000 ₸</strong></div>
-      <div class="price-row"><span>Чистка зубов: 1 зуб</span><strong>600 ₸</strong></div>
-      <div class="price-row"><span>Курс линкомицин</span><strong>6 000 ₸</strong></div>
-      <div class="price-row"><span>Покрытие от чувствительности (Сенсистаб, фторлак)</span><strong>8 000 ₸</strong></div>
-      <div class="price-row"><span>Обработка Сенсистаб (фторлак 1-го зуба)</span><strong>500 ₸</strong></div>
-      <div class="price-row"><span>Депульпация под металлокерамику</span><strong>20 000–35 000 ₸</strong></div>
-      <div class="price-row"><span>Пульпит — 1-канальный</span><strong>30 000 ₸</strong></div>
-      <div class="price-row"><span>Пульпит — 2-канальный</span><strong>35 000 ₸</strong></div>
-      <div class="price-row"><span>Пульпит — 3-канальный</span><strong>45 000 ₸</strong></div>
-      <div class="price-row"><span>Периодонтит — 1-канальный</span><strong>35 000 ₸</strong></div>
-      <div class="price-row"><span>Периодонтит — 2-канальный</span><strong>45 000 ₸</strong></div>
-      <div class="price-row"><span>Периодонтит — 3-канальный</span><strong>55 000 ₸</strong></div>
-      <div class="price-row"><span>Распломбировка 1 канала</span><strong>6 000 ₸</strong></div>
+  </div></section>
+  <section id="doctor"><div class="wrap doctor"><div class="doctor-art">👨‍⚕️</div><div><div class="eyebrow">Главный врач</div><h2>Кенжебеков Ернар</h2><p>Стоматолог, главный врач клиники «Магия улыбки». Запишитесь на консультацию — удобное время подберём в WhatsApp.</p><a class="btn" href="https://wa.me/77714341199?text=Здравствуйте!%20Хочу%20записаться%20на%20приём.">Записаться на приём</a></div></div></section>
+  <section id="reviews"><div class="wrap"><div class="section-head"><div class="eyebrow">Нам доверяют</div><h2>Отзывы пациентов</h2><p>Листайте стрелками или свайпом.</p></div>
+    <div class="review" id="reviewBox"><blockquote id="reviewText">«Рекомендую, классный зубной врач Ернар! Ездили в Дарьинск специально: качественно, стерильно и классные цены!»</blockquote><small>Пациент клиники</small><div class="review-controls"><button class="round" id="prevReview" aria-label="Предыдущий отзыв">←</button><span id="reviewCount">1 / 3</span><button class="round" id="nextReview" aria-label="Следующий отзыв">→</button></div></div>
+  </div></section>
+  <section id="contacts"><div class="wrap"><div class="section-head"><div class="eyebrow">Мы на связи</div><h2>Запись и контакты</h2></div>
+    <div class="contact-grid">
+      <div class="contact-card"><h3>Связаться с клиникой</h3><form id="bookingForm"><input id="patientName" placeholder="Ваше имя" required><select id="patientService"><option value="">Выберите услугу</option><option>Консультация</option><option>Лечение кариеса</option><option>Лечение пульпита</option><option>Профессиональная гигиена</option><option>Удаление зуба</option><option>Коронки и протезирование</option></select><button class="btn" type="submit">Записаться в WhatsApp</button></form><p><small>Откроется WhatsApp с готовым сообщением. Останется нажать «Отправить».</small></p></div>
+      <div class="contact-card"><h3>Контактная информация</h3><p><strong>Адрес</strong><br>здание акимата, ул. Абылайхана 50/1</p><p><strong>WhatsApp и телефон</strong><br><a href="tel:+77714341199">+7 771 434 11 99</a></p><p><strong>Электронная почта</strong><br><a href="mailto:aernar_88@mail.ru">aernar_88@mail.ru</a></p><p><strong>Часы работы</strong><br>Пн–Пт: 9:00–18:00<br>Сб: 9:00–13:00<br>Вс: выходной</p></div>
     </div>
-
-    <div class="price-category-card">
-      <h3>Ортопедия</h3>
-      <div class="price-row"><span>Снятие слепка</span><strong>3 000–10 000 ₸</strong></div>
-      <div class="price-row"><span>Металлокерамическая коронка</span><strong>35 000 ₸</strong></div>
-      <div class="price-row"><span>Металлическая коронка с титановым напылением</span><strong>15 000 ₸</strong></div>
-      <div class="price-row"><span>Металлическая коронка с циркулярным напылением</span><strong>15 000 ₸</strong></div>
-      <div class="price-row"><span>Металлическая коронка без напыления</span><strong>14 000 ₸</strong></div>
-      <div class="price-row"><span>Коронка-фасетка с облицовкой</span><strong>18 000 ₸</strong></div>
-      <div class="price-row"><span>Пластмассовая коронка</span><strong>15 000 ₸</strong></div>
-      <div class="price-row"><span>Циркониевая коронка</span><strong>85 000 ₸</strong></div>
-      <div class="price-row"><span>Культевая вкладка</span><strong>15 000 ₸</strong></div>
-      <div class="price-row"><span>Цельнолитая коронка</span><strong>18 000 ₸</strong></div>
-      <div class="price-row"><span>Термобюгель</span><strong>110 000 ₸</strong></div>
-      <div class="price-row"><span>Полный съёмный протез (акрил)</span><strong>50 000 ₸</strong></div>
-      <div class="price-row"><span>Полный съёмный протез (нейлон)</span><strong>110 000 ₸</strong></div>
-      <div class="price-row"><span>Микросъёмный протез (акрил)</span><strong>15 000 ₸</strong></div>
-      <div class="price-row"><span>Микросъёмный протез (нейлон)</span><strong>50 000 ₸</strong></div>
-      <div class="price-row"><span>Починка протеза</span><strong>8 000 ₸</strong></div>
-      <div class="price-row"><span>Винир</span><strong>90 000 ₸</strong></div>
-      <div class="price-row"><span>Припайка зуба к акриловому протезу</span><strong>10 000 ₸</strong></div>
-      <div class="price-row"><span>Снятие коронки</span><strong>1 000–4 000 ₸</strong></div>
-      <div class="price-row"><span>Фиксация коронки на стеклоиономерный цемент</span><strong>1 000–5 000 ₸</strong></div>">
-  <section id="contacts">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Мы на связи</div><h2>Контакты</h2><p>Будем рады ответить на ваши вопросы.</p></div>
-      <div class="contact-grid">
-        <div class="contact-box">
-          <div class="contact-row"><div class="ico">📍</div><div><strong>Адрес</strong><span>г. Кокшетау, ул. Акана Серэ, 168</span></div></div>
-          <div class="contact-row"><div class="ico">💬</div><div><strong>WhatsApp</strong><span>+7 708 315 81 52</span></div></div>
-          <a class="btn" href="https://wa.me/77083158152" target="_blank" rel="noopener">Связаться с клиникой</a>
-        </div>
-        <a class="map" href=https://2gis.kz/kokshetau/search/%D0%90%D0%BA%D0%B0%D0%BD%D0%B0%20%D1%81%D0%B5%D1%80%D0%B5%20168%20%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F
-          <div><div style="font-size:42px">📍</div><strong>SIWAK DENTAL</strong><p>Открыть адрес на карте ↗</p></div>
-        </a><a href=
-<a href="https://www.instagram.com/siwak_dental_clinic_/"
-   target="_blank"
-   rel="noopener"
-   class="instagram-link"
-   aria-label="Instagram SIWAK DENTAL">
-
-  <svg xmlns="http://www.w3.org/2000/svg"
-       width="28" height="28" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round"
-       stroke-linejoin="round">
-    <rect x="3" y="3" width="18" height="18" rx="5"/>
-    <circle cx="12" cy="12" r="4"/>
-    <circle cx="17.5" cy="6.5" r="1"/>
-  </svg>
-
-  <span>Instagram</span>
-<a href="https://www.instagram.com/siwak_dental_clinic_/" 
-  target="_blank"
-   rel="noopener"
-   aria-label="Instagram SIWAK DENTAL"
-        </a>
-      </div>
-    </div>
-  </section>
+  </div></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> SIWAK DENTAL</span><span>г. Кокшетау · ул. Акана Серэ, 168</span></div></footer>
-<a class="wa-float" href="https://wa.me/77083158152" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">☏</a>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body>
-</html>
+<footer><div class="wrap foot"><span>© 2026 Магия улыбки. Стоматологическая клиника.</span><a href="#top">Наверх ↑</a></div></footer>
+<script>
+  const search = document.getElementById('serviceSearch');
+  const items = [...document.querySelectorAll('#serviceList li')];
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLocaleLowerCase('ru');
+    items.forEach(item => item.hidden = !item.textContent.toLocaleLowerCase('ru').includes(q));
+  });
+  const reviews = [
+    '«Рекомендую, классный зубной врач Ернар! Ездили в Дарьинск специально: качественно, стерильно и классные цены!»',
+    '«Теперь я с радостью хожу на приёмы и даже жду следующего визита! Спасибо @e_kenzhebekov за то, что сделали стоматологию приятным опытом! Рекомендую всем, кто ищет квалифицированного и доброжелательного специалиста!»',
+    '«Спасибо за свою улыбку Вам от души хочу сказать. Вы несравненный стоматолог, такого трудно отыскать. Я Вам желаю процветанья, нести здоровье, радость, смех. Работа ваша пусть приносит Вам лишь признание, успех.»'
+  ];
+  let current = 0;
+  function showReview(){document.getElementById('reviewText').textContent=reviews[current];document.getElementById('reviewCount').textContent=(current+1)+' / '+reviews.length;}
+  document.getElementById('prevReview').addEventListener('click',()=>{current=(current+reviews.length-1)%reviews.length;showReview();});
+  document.getElementById('nextReview').addEventListener('click',()=>{current=(current+1)%reviews.length;showReview();});
+  document.getElementById('bookingForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('patientName').value.trim();
+    const service=document.getElementById('patientService').value || 'Консультация';
+    const message=`Здравствуйте! Меня зовут ${name}. Хочу записаться: ${service}. Подскажите, пожалуйста, свободное время.`;
+    window.open('https://wa.me/77714341199?text='+encodeURIComponent(message),'_blank','noopener');
+  });
+</script>
+</body></html>
