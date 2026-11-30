@@ -26,7 +26,15 @@
     .hours{margin-top:28px;color:var(--muted);font-size:14px}.hours strong{color:var(--ink)}
     section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.section-head h2{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-1px;margin:10px 0}.section-head p{color:var(--muted);margin:0}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);padding:28px;border-radius:22px}.feature .ico{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:23px}.feature h3{margin:18px 0 8px;font-size:19px}.feature p{margin:0;color:var(--muted);font-size:15px}
-    #prices{background:#f0f6f2}.price-panel{max-width:760px;margin:auto;background:white;border:1px solid var(--line);border-radius:24px;padding:28px}
+    #prices{background:#f0f6f2}.price-panel{max-width:900px;margin:auto;background:white;border:1px solid var(--line);border-radius:24px;padding:28px}
+    .price-category{margin-top:28px}.price-category h3{margin:0 0 12px;color:var(--blue);font-size:22px}
+    .price-table{width:100%;border-collapse:collapse;font-size:15px}
+    .price-table th,.price-table td{padding:12px 10px;border-bottom:1px solid #e8edf4;text-align:left;vertical-align:top}
+    .price-table th{color:var(--blue);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+    .price-table td:last-child,.price-table th:last-child{text-align:right;white-space:nowrap;font-weight:700}
+    .price-table tr:last-child td{border-bottom:0}
+    .price-empty{display:none;color:var(--muted);padding:15px 0}
+    @media(max-width:600px){.price-panel{padding:17px}.price-table{font-size:13px}.price-table th,.price-table td{padding:10px 5px}.price-table td:last-child{white-space:normal}}
     .search{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:13px;font:inherit;outline:none}.search:focus,input:focus,select:focus{border-color:var(--green)}
     .service-list{list-style:none;padding:0;margin:18px 0 0}.service-list li{padding:12px 2px;border-bottom:1px solid #edf1ee;color:#50645e}.service-list li:last-child{border:0}
     .doctor{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center;max-width:850px;margin:auto}.doctor-art{height:270px;border-radius:26px;background:linear-gradient(145deg,#d8ebe2,#eff6f1);display:grid;place-items:center;font-size:100px}.doctor h2{font-size:38px;line-height:1.1;margin:8px 0 14px}.doctor p{color:var(--muted)}
@@ -82,9 +90,79 @@
       <article class="feature"><div class="ico">♡</div><h3>Лечение без боли и страха</h3><p>Спокойная атмосфера и внимательное отношение к каждому пациенту.</p></article>
     </div>
   </div></section>
-  <section id="prices"><div class="wrap"><div class="section-head"><div class="eyebrow">Прозрачно и понятно</div><h2>Цены на услуги</h2><p>Все цены указаны в тенге. Уточните стоимость нужной процедуры у администратора.</p></div>
-    <div class="price-panel"><input class="search" id="serviceSearch" type="search" placeholder="Найти услугу, например: кариес" aria-label="Поиск по услугам">
-      <ul class="service-list" id="serviceList"><li>Лечение кариеса</li><li>Лечение пульпита</li><li>Удаление зуба</li><li>Профессиональная гигиена</li><li>Коронки и протезирование</li><li>Рентген-диагностика</li></ul>
+  <section id="prices"><div class="wrap"><div class="section-head"><div class="eyebrow">Прозрачно и понятно</div><h2>Прайс-лист</h2><p>Стоимость услуг указана в тенге. Окончательную стоимость лечения уточняйте у администратора.</p></div>
+    <div class="price-panel">
+      <input class="search" id="serviceSearch" type="search" placeholder="Поиск услуги..." aria-label="Поиск по прайсу">
+      <div class="price-category">
+        <h3>Терапия</h3>
+        <table class="price-table"><thead><tr><th>Услуга</th><th>Цена</th></tr></thead><tbody id="therapyPrices">
+          <tr><td>Консультация</td><td>1 500 ₸</td></tr>
+          <tr><td>Анестезия</td><td>2 000 ₸</td></tr>
+          <tr><td>Карпула анестезии</td><td>1 000 ₸</td></tr>
+          <tr><td>Коффердам</td><td>1 000 ₸</td></tr>
+          <tr><td>Реставрация, ламинация переднего зуба</td><td>20 000–25 000 ₸</td></tr>
+          <tr><td>Средний кариес</td><td>14 000–16 000 ₸</td></tr>
+          <tr><td>Глубокий кариес</td><td>15 000–23 000 ₸</td></tr>
+          <tr><td>Вторичный кариес</td><td>15 000–23 000 ₸</td></tr>
+          <tr><td>Пришеечный кариес</td><td>10 000–15 000 ₸</td></tr>
+          <tr><td>Клиновидный дефект</td><td>10 000–15 000 ₸</td></tr>
+          <tr><td>Временная пломба</td><td>1 500 ₸</td></tr>
+          <tr><td>Девитек (мумифицирующая паста)</td><td>1 000 ₸</td></tr>
+          <tr><td>Чистка зубов: 1 зуб</td><td>600 ₸</td></tr>
+          <tr><td>Курс линкомицин</td><td>6 000 ₸</td></tr>
+          <tr><td>Покрытие от чувствительности (Сенсистаб, фторлак)</td><td>8 000 ₸</td></tr>
+          <tr><td>Обработка Сенсистаб (фторлак 1-го зуба)</td><td>500 ₸</td></tr>
+          <tr><td>Депульпация под металлокерамику</td><td>20 000–35 000 ₸</td></tr>
+          <tr><td>Пульпит, 1-канальный</td><td>30 000 ₸</td></tr>
+          <tr><td>Пульпит, 2-канальный</td><td>35 000 ₸</td></tr>
+          <tr><td>Пульпит, 3-канальный</td><td>45 000 ₸</td></tr>
+          <tr><td>Периодонтит, 1-канальный</td><td>35 000 ₸</td></tr>
+          <tr><td>Периодонтит, 2-канальный</td><td>45 000 ₸</td></tr>
+          <tr><td>Периодонтит, 3-канальный</td><td>55 000 ₸</td></tr>
+          <tr><td>Распломбировка 1 канала</td><td>6 000 ₸</td></tr>
+        </tbody></table>
+      </div>
+      <div class="price-category">
+        <h3>Хирургия</h3>
+        <table class="price-table"><thead><tr><th>Услуга</th><th>Цена</th></tr></thead><tbody>
+          <tr><td>Удаление зуба</td><td>8 000–15 000 ₸</td></tr>
+          <tr><td>Удаление стенки зуба</td><td>5 000 ₸</td></tr>
+          <tr><td>Удаление зуба мудрости</td><td>10 000–25 000 ₸</td></tr>
+          <tr><td>Коллагеновая губка (Альвостаз)</td><td>2 000 ₸</td></tr>
+          <tr><td>Наложение шва</td><td>5 000 ₸</td></tr>
+          <tr><td>Снятие швов</td><td>3 000 ₸</td></tr>
+          <tr><td>Кюретаж лунки + анестезия</td><td>6 000 ₸</td></tr>
+          <tr><td>Иссечение капюшона + анестезия</td><td>6 000 ₸</td></tr>
+        </tbody></table>
+      </div>
+      <div class="price-category">
+        <h3>Ортопедия</h3>
+        <table class="price-table"><thead><tr><th>Услуга</th><th>Цена</th></tr></thead><tbody>
+          <tr><td>Снятие слепка</td><td>3 000–10 000 ₸</td></tr>
+          <tr><td>Металлокерамическая коронка</td><td>35 000 ₸</td></tr>
+          <tr><td>Металлическая коронка с титановым напылением</td><td>15 000 ₸</td></tr>
+          <tr><td>Металлическая коронка с циркулярным напылением</td><td>15 000 ₸</td></tr>
+          <tr><td>Металлическая коронка без напыления</td><td>14 000 ₸</td></tr>
+          <tr><td>Коронка фасетка с облицовкой</td><td>18 000 ₸</td></tr>
+          <tr><td>Пластмассовая коронка</td><td>15 000 ₸</td></tr>
+          <tr><td>Циркониевая коронка</td><td>85 000 ₸</td></tr>
+          <tr><td>Культевая вкладка</td><td>15 000 ₸</td></tr>
+          <tr><td>Цельнолитая коронка</td><td>18 000 ₸</td></tr>
+          <tr><td>Термобюгель</td><td>110 000 ₸</td></tr>
+          <tr><td>Полный съёмный протез (акрил)</td><td>50 000 ₸</td></tr>
+          <tr><td>Полный съёмный протез (нейлон)</td><td>110 000 ₸</td></tr>
+          <tr><td>Микросъёмный протез (акрил)</td><td>15 000 ₸</td></tr>
+          <tr><td>Микросъёмный протез (нейлон)</td><td>50 000 ₸</td></tr>
+          <tr><td>Починка протеза</td><td>8 000 ₸</td></tr>
+          <tr><td>Винир</td><td>90 000 ₸</td></tr>
+          <tr><td>Припайка зуба к акриловому протезу</td><td>10 000 ₸</td></tr>
+          <tr><td>Снятие коронки</td><td>1 000–4 000 ₸</td></tr>
+          <tr><td>Фиксация коронки на стеклоиономерный цемент</td><td>1 000–5 000 ₸</td></tr>
+          <tr><td>Индивидуальная ложка</td><td>10 000 ₸</td></tr>
+          <tr><td>Временная коронка</td><td>4 000–12 000 ₸</td></tr>
+        </tbody></table>
+      </div>
+      <p class="price-empty" id="priceEmpty">Услуги не найдены. Попробуйте изменить запрос.</p>
     </div>
   </div></section>
   <section id="doctor"><div class="wrap doctor"><div class="doctor-art">👨‍⚕️</div><div><div class="eyebrow">Главный врач</div><h2>Ибрагимов Рамид</h2><p>Стоматолог, главный врач клиники «Siwak dental». Запишитесь на консультацию — удобное время подберём в WhatsApp.</p><a class="btn" href="https://wa.me/77083158152?text=Здравствуйте!%20Хочу%20записаться%20на%20приём.">Записаться на приём</a></div></div></section>
@@ -104,10 +182,21 @@
 <footer><div class="wrap foot"><span>© 2026 Siwak dental clinic . Стоматологическая клиника.</span><a href="#top">Наверх ↑</a></div></footer>
 <script>
   const search = document.getElementById('serviceSearch');
-  const items = [...document.querySelectorAll('#serviceList li')];
+  const priceRows = [...document.querySelectorAll('.price-table tbody tr')];
+  const priceCategories = [...document.querySelectorAll('.price-category')];
+  const priceEmpty = document.getElementById('priceEmpty');
   search.addEventListener('input', () => {
     const q = search.value.trim().toLocaleLowerCase('ru');
-    items.forEach(item => item.hidden = !item.textContent.toLocaleLowerCase('ru').includes(q));
+    let visible = 0;
+    priceRows.forEach(row => {
+      const match = row.textContent.toLocaleLowerCase('ru').includes(q);
+      row.hidden = !match;
+      if (match) visible++;
+    });
+    priceCategories.forEach(category => {
+      category.hidden = ![...category.querySelectorAll('tbody tr')].some(row => !row.hidden);
+    });
+    priceEmpty.style.display = visible ? 'none' : 'block';
   });
   const reviews = [
     '«Большое спасибо Рамиду Ватановичу. Лучший специалист, и самое главное искренний человек, который подскажет, как сделать лучше. Рекомендую!»',
