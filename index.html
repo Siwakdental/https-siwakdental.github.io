@@ -48,7 +48,13 @@
     .search{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:13px;font:inherit;outline:none}.search:focus,input:focus,select:focus{border-color:var(--green)}
     .service-list{list-style:none;padding:0;margin:18px 0 0}.service-list li{padding:12px 2px;border-bottom:1px solid #edf1ee;color:#50645e}.service-list li:last-child{border:0}
     .doctor{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center;max-width:850px;margin:auto}.doctor-art{height:270px;border-radius:26px;background:linear-gradient(145deg,#d8ebe2,#eff6f1);display:grid;place-items:center;font-size:100px}.doctor h2{font-size:38px;line-height:1.1;margin:8px 0 14px}.doctor p{color:var(--muted)}
-    #reviews{background:#f0f6f2}.review{max-width:760px;margin:auto;background:white;border:1px solid var(--line);padding:34px;border-radius:24px;text-align:center}.review blockquote{font-size:20px;line-height:1.55;margin:0 0 18px}.review small{color:var(--muted)}.review-controls{display:flex;justify-content:center;gap:10px;margin-top:20px}.round{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:white;font-size:20px;cursor:pointer;color:var(--ink)}
+    #reviews{background:#f3f6fb}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+    .review-card{min-width:0;background:#fff;border:1px solid #e5d6b2;border-radius:20px;padding:12px;box-shadow:0 10px 28px rgba(18,59,112,.07);overflow:hidden}
+    .review-card img{display:block;width:100%;height:auto;border-radius:12px}
+    .review-caption{padding:12px 5px 4px;color:var(--blue);font-size:14px;font-weight:700;text-align:center}
+    @media(max-width:900px){.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.reviews-grid{grid-template-columns:1fr;gap:16px}.review-card{padding:10px}}
     .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-card{background:white;border:1px solid var(--line);border-radius:22px;padding:28px}.contact-card h3{margin-top:0}.contact-card p{color:var(--muted);margin:8px 0}.contact-card strong{color:var(--ink)}
     form{display:grid;gap:13px}input,select{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white;color:var(--ink)}
     footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
@@ -194,12 +200,25 @@
   </div></section>
   <section id="doctor"><div class="wrap doctor"><div class="doctor-art">👨‍⚕️</div><div><div class="eyebrow">Главный врач</div><h2>Ибрагимов Рамид Ватанович</h2><p>Стоматолог, врач клиники «Siwak dental». Запишитесь на консультацию — удобное время подберём в WhatsApp.</p><a class="btn" href="https://wa.me/77083158152?text=Здравствуйте!%20Хочу%20записаться%20на%20приём.">Записаться на приём</a></div></div></section>
    <section id="doctor"><div class="wrap doctor"><div class="doctor-art">👩🏻‍⚕️</div><div><div class="eyebrow">Дантист</div><h2>Ромащенко Диана Николаевна</h2><p>Стоматолог, врач клиники «Siwak dental». Запишитесь на консультацию — удобное время подберём в WhatsApp.</p><a class="btn" href="https://wa.me/77083158152?text=Здравствуйте!%20Хочу%20записаться%20на%20приём.">Записаться на приём</a></div></div></section>
-  <section id="reviews"><div class="wrap"><div class="section-head"><div class="eyebrow">Нам доверяют</div><h2>Отзывы пациентов</h2><p>Листайте стрелками или свайпом.</p></div>
-    <div class="review" id="reviewBox"><blockquote id="reviewText">«Доктор лечил мне много зубов и всё отлично.4 Очень скрупулёзно, аккуратно делает пломбы. Сам доктор добрый и терпеливый.»</blockquote><small>Пациент клиники</small><div class="review-controls"><button class="round" id="prevReview" aria-label="Предыдущий отзыв">←</button><span id="reviewCount">1 / 3</span><button class="round" id="nextReview" aria-label="Следующий отзыв">→</button></div></div>
+  <section id="reviews"><div class="wrap"><div class="section-head"><div class="eyebrow">Нам доверяют</div><h2>Отзывы пациентов</h2><p>Реальные отзывы пациентов из 2ГИС</p></div>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <img src="review-rumi.jpeg" alt="Отзыв Rumi R от 12 августа 2025 года: давно лечится у Рамида Ватановича, поздравляет с открытием клиники и называет врачом с золотыми руками" loading="lazy">
+        <div class="review-caption">Rumi R · 12 августа 2025</div>
+      </article>
+      <article class="review-card">
+        <img src="review-olga.jpeg" alt="Отзыв Ольги Одинцовой от 13 августа 2025 года: благодарность врачу Рамиду Витановичу за профессионализм, внимательность, аккуратность и лечение без боли и страха" loading="lazy">
+        <div class="review-caption">Ольга Одинцова · 13 августа 2025</div>
+      </article>
+      <article class="review-card">
+        <img src="review-artur.jpeg" alt="Отзыв Артура Курамшина от 28 июля 2026 года: самая лучшая стоматология, в которой он бывал" loading="lazy">
+        <div class="review-caption">Артур Курамшин · 28 июля 2026</div>
+      </article>
+    </div>
   </div></section>
   <section id="contacts"><div class="wrap"><div class="section-head"><div class="eyebrow">Мы на связи</div><h2>Запись и контакты</h2></div>
     <div class="contact-grid">
-      <div class="contact-card"><h3>Связаться с клиникой</h3><form id="bookingForm"><input id="patientName" placeholder="Ваше имя" required><select id="patientService"><option value="">Выберите услугу</option><option>Консультация</option><option>Имплантация</option><option>Лечение кариеса</option><option>Лечение пульпита</option><option>Профессиональная гигиена</option><option>Удаление зуба</option><option>Коронки и протезирование</option></select><button class="btn" type="submit">Записаться в WhatsApp</button></form><p><small>Откроется WhatsApp с готовым сообщением. Останется нажать «Отправить».</small></p></div>
+      <div class="contact-card"><h3>Связаться с клиникой</h3><form id="bookingForm"><input id="patientName" placeholder="Ваше имя" required><select id="patientService"><option value="">Выберите услугу</option><option>Консультация</option><option>Лечение кариеса</option><option>Лечение пульпита</option><option>Профессиональная гигиена</option><option>Удаление зуба</option><option>Коронки и протезирование</option></select><button class="btn" type="submit">Записаться в WhatsApp</button></form><p><small>Откроется WhatsApp с готовым сообщением. Останется нажать «Отправить».</small></p></div>
       <div class="contact-card"><h3>Контактная информация</h3><p><strong>Адрес</strong><br>город Кокшетау улица Акана Серэ 168</p>
         <p><a class="btn light"href="https://2gis.kz/kokshetau/geo/70000001103456612"target="_blank"rel="noopener noreferrer">📍 Посмотреть на 2ГИС</a></p>
         <a class="btn light" href="https://www.instagram.com/siwak_dental_clinic_/" target="_blank" rel="noopener noreferrer">📸 Мы в Instagram</a>
@@ -228,15 +247,6 @@
     });
     priceEmpty.style.display = visible ? 'none' : 'block';
   });
-  const reviews = [
-    '«Большое спасибо Рамиду Ватановичу. Лучший специалист, и самое главное искренний человек, который подскажет, как сделать лучше. Рекомендую!»',
-    '«Доктор лечил мне много зубов и всё отлично.4 Очень скрупулёзно, аккуратно делает пломбы. Сам доктор добрый и терпеливый.»',
-    '«Пришла по совету подруги Хороший доктор, вежливый персонал сделали все качественно и безболезненно, спасибо большое © Теперь буду лечить зубы только здесь»'
-  ];
-  let current = 0;
-  function showReview(){document.getElementById('reviewText').textContent=reviews[current];document.getElementById('reviewCount').textContent=(current+1)+' / '+reviews.length;}
-  document.getElementById('prevReview').addEventListener('click',()=>{current=(current+reviews.length-1)%reviews.length;showReview();});
-  document.getElementById('nextReview').addEventListener('click',()=>{current=(current+1)%reviews.length;showReview();});
   document.getElementById('bookingForm').addEventListener('submit',e=>{
     e.preventDefault();
     const name=document.getElementById('patientName').value.trim();
