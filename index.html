@@ -233,30 +233,22 @@
             <h3>Отзыв пациента</h3>
             <p>Пришла по совету подруги. Хороший доктор, вежливый персонал, сделали все качественно и безболезненно, спасибо большое. Теперь буду лечить зубы только здесь.</p>
             <footer>Пациент клиники</footer>
-          </article>
-          <!-- Фото 1 -->
-          <article class="review-slide">
-            <img src="review-rumi.jpeg"
-                 alt="Отзыв Rumi R"
-                 loading="lazy">
-            <div class="review-caption">⭐⭐⭐⭐⭐</div>
-          </article>
-          <!-- Фото 2 -->
-          <article class="review-slide">
-            <img src="review-olga.jpeg"
-                 alt="Отзыв Ольги Одинцовой"
-                 loading="lazy">
-            <div class="review-caption">⭐⭐⭐⭐⭐</div>
-          </article>
-
-          <!-- Фото 3 -->
-          <article class="review-slide">
-            <img src="review-artur.jpeg"
-                 alt="Отзыв Артура Курамшина"
-                 loading="lazy">
-            <div class="review-caption">⭐⭐⭐⭐⭐</div>
-          </article>
-
+        
+         <h2><p>Реальные отзывы пациентов из 2ГИС</p></div>
+    <div class="reviews-grid"><div>
+  
+      <article class="review-card">
+        <img src="review-rumi.jpeg" alt="Отзыв Rumi R от 12 августа 2025 года: давно лечится у Рамида Ватановича, поздравляет с открытием клиники и называет врачом с золотыми руками" loading="lazy">
+        <div class="review-caption">⭐⭐⭐⭐⭐ </div>
+      </article>
+      <article class="review-card">
+        <img src="review-olga.jpeg" alt="Отзыв Ольги Одинцовой от 13 августа 2025 года: благодарность врачу Рамиду Витановичу за профессионализм, внимательность, аккуратность и лечение без боли и страха" loading="lazy">
+        <div class="review-caption">⭐⭐⭐⭐⭐ </div>
+      </article>
+      <article class="review-card">
+        <img src="review-artur.jpeg" alt="Отзыв Артура Курамшина от 28 июля 2026 года: самая лучшая стоматология, в которой он бывал" loading="lazy">
+        <div class="review-caption">⭐⭐⭐⭐⭐ </div>
+      </article>
         </div>
       </div>
 
@@ -267,7 +259,6 @@
       </div>
 
       <div class="review-dots" id="reviewDots"></div>
-
     </div>
   </div>
  </section>
@@ -309,78 +300,6 @@
     const message=`Здравствуйте! Меня зовут ${name}. Хочу записаться: ${service}. Подскажите, пожалуйста, свободное время.`;
     window.open('https://wa.me/77083158152?text='+encodeURIComponent(message),'_blank','noopener');
   });
-// Карусель отзывов SIWAK DENTAL
-const reviewTrack = document.getElementById('reviewTrack');
-const reviewViewport = document.getElementById('reviewViewport');
-const reviewSlides = [...document.querySelectorAll('.review-slide')];
-const reviewCounter = document.getElementById('reviewCounter');
-const reviewDots = document.getElementById('reviewDots');
-
-let reviewIndex = 0;
-let reviewTimer;
-let touchStartX = 0;
-
-function showReview(index) {
-  reviewIndex = (index + reviewSlides.length) % reviewSlides.length;
-
-  reviewTrack.style.transform =
-    `translateX(-${reviewIndex * 50}%)`;
-
-  reviewCounter.textContent =
-    `${reviewIndex + 1} / ${reviewSlides.length}`;
-
-  [...reviewDots.children].forEach((dot, i) => {
-    dot.classList.toggle('active', i === reviewIndex);
-  });
-}
-
-reviewSlides.forEach((slide, i) => {
-  const dot = document.createElement('button');
-  dot.type = 'button';
-  dot.setAttribute('aria-label', `Отзыв ${i + 1}`);
-  dot.addEventListener('click', () => {
-    showReview(i);
-    restartReviewTimer();
-  });
-  reviewDots.appendChild(dot);
-});
-
-document.getElementById('reviewPrev').addEventListener('click', () => {
-  showReview(reviewIndex - 1);
-  restartReviewTimer();
-});
-
-document.getElementById('reviewNext').addEventListener('click', () => {
-  showReview(reviewIndex + 1);
-  restartReviewTimer();
-});
-
-reviewViewport.addEventListener('touchstart', e => {
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
-reviewViewport.addEventListener('touchend', e => {
-  const difference = touchStartX - e.changedTouches[0].screenX;
-
-  if (Math.abs(difference) > 50) {
-    showReview(reviewIndex + (difference > 0 ? 1 : -1));
-    restartReviewTimer();
-  }
-}, { passive: true });
-
-function startReviewTimer() {
-  reviewTimer = setInterval(() => {
-    showReview(reviewIndex + 1);
-  }, 2000);
-}
-
-function restartReviewTimer() {
-  clearInterval(reviewTimer);
-  startReviewTimer();
-}
-
-showReview(0);
-startReviewTimer();.review-slide img {
 </script>
 </body>
 </html>
