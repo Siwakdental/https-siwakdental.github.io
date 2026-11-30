@@ -334,7 +334,7 @@ function showReview(index) {
   });
 }
 
-reviewSlides.forEach((_, i) => {
+reviewSlides.forEach((slide, i) => {
   const dot = document.createElement('button');
   dot.type = 'button';
   dot.setAttribute('aria-label', `Отзыв ${i + 1}`);
@@ -360,8 +360,7 @@ reviewViewport.addEventListener('touchstart', e => {
 }, { passive: true });
 
 reviewViewport.addEventListener('touchend', e => {
-  const touchEndX = e.changedTouches[0].screenX;
-  const difference = touchStartX - touchEndX;
+  const difference = touchStartX - e.changedTouches[0].screenX;
 
   if (Math.abs(difference) > 50) {
     showReview(reviewIndex + (difference > 0 ? 1 : -1));
@@ -381,15 +380,7 @@ function restartReviewTimer() {
 }
 
 showReview(0);
-startReviewTimer();.review-slide img {
-  display: block;
-  width: 100%;
-  max-width: 350px;
-  max-height: 420px;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto;
-  border-radius: 12px;
-        }</script>
+startReviewTimer();
+</script>
 </body>
 </html>
