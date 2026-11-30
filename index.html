@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7fbf9">
   <meta name="description" content="Стоматологическая клиника «Магия улыбки». Бережное лечение зубов без боли и страха.">
-  <title>Магия улыбки — стоматология</title>
+  <title>SIWAK DENTAL CLINIC — стоматология</title>
   <style>
     :root{--ink:#183b36;--muted:#617570;--green:#2f806d;--mint:#e8f3ee;--cream:#fbfaf6;--line:#dce8e2;--white:#fff}
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
@@ -48,7 +48,7 @@
     <div><div class="eyebrow">Стоматологическая клиника</div><h1>Лечение без боли и страха</h1>
       <p class="lead">Широкий спектр стоматологических услуг и современное оборудование. Бережно, спокойно и по понятным ценам.</p>
       <div class="actions"><a class="btn" href="https://wa.me/77714341199?text=Здравствуйте!%20Хочу%20записаться%20на%20консультацию.">Записаться на консультацию</a><a class="btn light" href="#services">Посмотреть услуги</a></div>
-      <div class="hours"><strong>Пн–Пт</strong> 9:00–18:00&nbsp; · &nbsp;<strong>Сб</strong> 9:00–13:00&nbsp; · &nbsp;<strong>Вс</strong> выходной</div>
+      <div class="hours"><strong>Пн–Пт</strong> 9:00–18:00&nbsp; · &nbsp;<strong>Сб</strong> 9:00–14:00&nbsp; · &nbsp;<strong>Вс</strong> выходной</div>
     </div>
     <div class="visual" aria-label="Иллюстрация зуба"><div class="tooth">🦷</div><div class="visual-note">Забота о вашей улыбке каждый день</div></div>
   </div></section>
@@ -71,11 +71,11 @@
   <section id="contacts"><div class="wrap"><div class="section-head"><div class="eyebrow">Мы на связи</div><h2>Запись и контакты</h2></div>
     <div class="contact-grid">
       <div class="contact-card"><h3>Связаться с клиникой</h3><form id="bookingForm"><input id="patientName" placeholder="Ваше имя" required><select id="patientService"><option value="">Выберите услугу</option><option>Консультация</option><option>Лечение кариеса</option><option>Лечение пульпита</option><option>Профессиональная гигиена</option><option>Удаление зуба</option><option>Коронки и протезирование</option></select><button class="btn" type="submit">Записаться в WhatsApp</button></form><p><small>Откроется WhatsApp с готовым сообщением. Останется нажать «Отправить».</small></p></div>
-      <div class="contact-card"><h3>Контактная информация</h3><p><strong>Адрес</strong><br>здание акимата, ул. Абылайхана 50/1</p><p><strong>WhatsApp и телефон</strong><br><a href="tel:+77714341199">+7 771 434 11 99</a></p><p><strong>Электронная почта</strong><br><a href="mailto:aernar_88@mail.ru">aernar_88@mail.ru</a></p><p><strong>Часы работы</strong><br>Пн–Пт: 9:00–18:00<br>Сб: 9:00–13:00<br>Вс: выходной</p></div>
+      <div class="contact-card"><h3>Контактная информация</h3><p><strong>Адрес</strong><br>город Кокшетау улица Акана Серэ 168</p><p><strong>WhatsApp и телефон</strong><br><a href="tel:+77083158152">+7 708 315 81 52</a></p><p><strong>Электронная почта</strong><br><a href="mailto:siwak.dental.ru">siwak.dental.ru</a></p><p><strong>Часы работы</strong><br>Пн–Пт: 9:00–18:00<br>Сб: 9:00–14:00<br>Вс: выходной</p></div>
     </div>
   </div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 Магия улыбки. Стоматологическая клиника.</span><a href="#top">Наверх ↑</a></div></footer>
+<footer><div class="wrap foot"><span>© 2026 Siwak dental clinic . Стоматологическая клиника.</span><a href="#top">Наверх ↑</a></div></footer>
 <script>
   const search = document.getElementById('serviceSearch');
   const items = [...document.querySelectorAll('#serviceList li')];
@@ -84,9 +84,9 @@
     items.forEach(item => item.hidden = !item.textContent.toLocaleLowerCase('ru').includes(q));
   });
   const reviews = [
-    '«Рекомендую, классный зубной врач Ернар! Ездили в Дарьинск специально: качественно, стерильно и классные цены!»',
-    '«Теперь я с радостью хожу на приёмы и даже жду следующего визита! Спасибо @e_kenzhebekov за то, что сделали стоматологию приятным опытом! Рекомендую всем, кто ищет квалифицированного и доброжелательного специалиста!»',
-    '«Спасибо за свою улыбку Вам от души хочу сказать. Вы несравненный стоматолог, такого трудно отыскать. Я Вам желаю процветанья, нести здоровье, радость, смех. Работа ваша пусть приносит Вам лишь признание, успех.»'
+    '«https://2gis.kz/reviews/70000001103456612/review/318658858»',
+    '«https://2gis.kz/reviews/70000001103456612/review/250437880»',
+    '«Пришла по совету подруги Хороший доктор, вежливый персонал сделали все качественно и безболезненно, спасибо большое © Теперь буду лечить зубы только здесь»'
   ];
   let current = 0;
   function showReview(){document.getElementById('reviewText').textContent=reviews[current];document.getElementById('reviewCount').textContent=(current+1)+' / '+reviews.length;}
@@ -97,7 +97,7 @@
     const name=document.getElementById('patientName').value.trim();
     const service=document.getElementById('patientService').value || 'Консультация';
     const message=`Здравствуйте! Меня зовут ${name}. Хочу записаться: ${service}. Подскажите, пожалуйста, свободное время.`;
-    window.open('https://wa.me/77714341199?text='+encodeURIComponent(message),'_blank','noopener');
+    window.open('https://wa.me/77083158152?text='+encodeURIComponent(message),'_blank','noopener');
   });
 </script>
 </body></html>
