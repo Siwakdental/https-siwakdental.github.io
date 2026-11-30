@@ -228,14 +228,12 @@
 Всей семьей ходим к Рамиду Ватановичу уже более 5 лет, спасибо за вашу работу.</p>
             <footer>Пациент клиники</footer>
           </article>
-
           <!-- Отзыв 3 -->
           <article class="review-slide">
             <h3>Отзыв пациента</h3>
             <p>Пришла по совету подруги. Хороший доктор, вежливый персонал, сделали все качественно и безболезненно, спасибо большое. Теперь буду лечить зубы только здесь.</p>
             <footer>Пациент клиники</footer>
           </article>
-
           <!-- Фото 1 -->
           <article class="review-slide">
             <img src="review-rumi.jpeg"
@@ -243,7 +241,6 @@
                  loading="lazy">
             <div class="review-caption">⭐⭐⭐⭐⭐</div>
           </article>
-
           <!-- Фото 2 -->
           <article class="review-slide">
             <img src="review-olga.jpeg"
@@ -384,6 +381,15 @@ function restartReviewTimer() {
 }
 
 showReview(0);
-startReviewTimer();</script>
+startReviewTimer();.review-slide img {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  max-height: 420px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px;
+        }</script>
 </body>
 </html>
