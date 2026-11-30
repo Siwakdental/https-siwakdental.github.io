@@ -3,7 +3,7 @@
 }
 
 .review-carousel {
-  max-width: 650px;
+  max-width: 350px;
   margin: auto;
 }
 
@@ -96,7 +96,7 @@
   transform: scale(1.3);
 }
 
-@media(max-width:600px) {
+@media(max-width:350px) {
   .review-slide {
     padding: 16px;
   }
