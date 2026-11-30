@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7fbf9">
+  <meta name="theme-color" content="#123B70">
   <meta name="description" content="Стоматологическая клиника «SIWAK DENTAL CLINIC». Бережное лечение зубов без боли и страха.">
   <title>SIWAK DENTAL CLINIC — стоматология</title>
   <style>
-    :root:{--ink:#123B70;--muted:#65758A;--green:#C62828;--mint:#F5E8E8;--cream:#FFFFFF;--line:#E5D6B2;--white:#FFFFFF;}
+    :root{--ink:#123B70;--muted:#65758A;--green:#C62828;--mint:#EEF3FA;--cream:#FFFFFF;--line:#E5D6B2;--white:#FFFFFF;--blue:#123B70;--red:#C62828;--gold:#D4AF37}
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
     a{color:inherit;text-decoration:none} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
     header{position:sticky;top:0;z-index:10;background:#fbfaf6ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -34,6 +34,29 @@
     .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-card{background:white;border:1px solid var(--line);border-radius:22px;padding:28px}.contact-card h3{margin-top:0}.contact-card p{color:var(--muted);margin:8px 0}.contact-card strong{color:var(--ink)}
     form{display:grid;gap:13px}input,select{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white;color:var(--ink)}
     footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+    /* SIWAK DENTAL: сине-красно-бело-золотая палитра */
+    header{background:rgba(255,255,255,.96);border-bottom:2px solid var(--gold)}
+    nav{color:var(--blue)}
+    .brand{color:var(--blue)}
+    .brand span,.eyebrow{color:var(--gold)}
+    .btn{background:var(--blue);color:#fff}
+    .btn:hover{background:#0b2b53}
+    .btn.light{background:#fff;color:var(--blue);border:1px solid var(--gold)}
+    .hero{background:radial-gradient(circle at 85% 20%,#e7eef8 0,transparent 36%),linear-gradient(135deg,#fff,#f5f8fc)}
+    .visual{background:linear-gradient(145deg,#e7eef8,#b9cbe3)}
+    .visual:before{background:rgba(255,255,255,.7)}
+    .visual-note{border:1px solid var(--gold);color:var(--blue)}
+    .feature .ico{background:#f8f2df;color:var(--gold)}
+    #prices,#reviews{background:#f3f6fb}
+    .price-panel,.feature,.review,.contact-card{background:#fff;border-color:#e5d6b2}
+    .service-list li{border-color:#e8edf4;color:#50627a}
+    .doctor-art{background:linear-gradient(145deg,#e7eef8,#f8f2df)}
+    .round{border-color:var(--gold);color:var(--blue)}
+    .search:focus,input:focus,select:focus{border-color:var(--gold)}
+    a:hover{color:var(--red)}
+    .contact-card .btn:hover{color:#fff}
+
     @media(max-width:800px){nav{display:none}.hero{padding:55px 0}.hero-grid,.doctor,.contact-grid{grid-template-columns:1fr}.visual{min-height:280px}.features{grid-template-columns:1fr}.doctor-art{height:220px}section{padding:58px 0}}
   </style>
 </head>
@@ -71,21 +94,9 @@
   <section id="contacts"><div class="wrap"><div class="section-head"><div class="eyebrow">Мы на связи</div><h2>Запись и контакты</h2></div>
     <div class="contact-grid">
       <div class="contact-card"><h3>Связаться с клиникой</h3><form id="bookingForm"><input id="patientName" placeholder="Ваше имя" required><select id="patientService"><option value="">Выберите услугу</option><option>Консультация</option><option>Лечение кариеса</option><option>Лечение пульпита</option><option>Профессиональная гигиена</option><option>Удаление зуба</option><option>Коронки и протезирование</option></select><button class="btn" type="submit">Записаться в WhatsApp</button></form><p><small>Откроется WhatsApp с готовым сообщением. Останется нажать «Отправить».</small></p></div>
-      <div class="contact-card"><h3>Контактная информация</h3><p><strong>Адрес</strong><br>город Кокшетау улица Акана Серэ 168</p><p>
-  <strong>Мы на карте</strong><br>
-  <a href="https://2gis.kz/kokshetau/geo/70000001103456612"
-     target="_blank"
-     rel="noopener noreferrer">
-    📍 Посмотреть на 2ГИС
-  </a>
-      </p>
-  <a class="btn light"
-     href="https://www.instagram.com/siwak_dental_clinic_/"
-     target="_blank"
-     rel="noopener noreferrer">
-    📸 Мы в Instagram
-  </a>
-        </p>
+      <div class="contact-card"><h3>Контактная информация</h3><p><strong>Адрес</strong><br>город Кокшетау улица Акана Серэ 168</p>
+        <p><strong>Мы на карте</strong><br><a href="https://2gis.kz/kokshetau/geo/70000001103456612" target="_blank" rel="noopener noreferrer">📍 Посмотреть на 2ГИС</a></p>
+        <a class="btn light" href="https://www.instagram.com/siwak_dental_clinic_/" target="_blank" rel="noopener noreferrer">📸 Мы в Instagram</a>
         <p><strong>WhatsApp и телефон</strong><br><a href="tel:+77083158152">+7 708 315 81 52</a></p><p><strong>Электронная почта</strong><br><a href="mailto:siwak.dental.ru">siwak.dental.ru</a></p><p><strong>Часы работы</strong><br>Пн–Пт: 9:00–18:00<br><br>Перерыв: 13:00-14:00<br>Сб: 9:00–14:00<br>Вс: выходной</p></div>
     </div>
   </div></section>
@@ -115,4 +126,5 @@
     window.open('https://wa.me/77083158152?text='+encodeURIComponent(message),'_blank','noopener');
   });
 </script>
-</body></html>
+</body>
+</html>
